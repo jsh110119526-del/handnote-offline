@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把文字或图片变成手写笔记。">
+  <title>手写笔记</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="profile-editor.css">
+  <script src="reference-ink.js" defer></script>
+  <script src="mx-ink.js" defer></script>
+  <script src="alnum-store.js" defer></script>
+  <script src="default-alnum-style.js" defer></script>
+  <script src="alnum-inference.js" defer></script>
+  <script src="profile-editor.js" defer></script>
+  <script src="fine-pen.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner"><strong>手写笔记</strong><span>字形在本机生成</span></div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>把内容写成纸上笔记</h1>
+      <p>粘贴要写的内容。用缩进标出层级，也可以从旧笔记照片建立自己的笔迹档案。</p>
+    </div>
+    <div class="workspace">
+      <section class="editor" aria-label="编辑笔记">
+        <div class="row"><label for="notes" class="section-title">笔记内容</label><button id="sample" class="quiet">载入示例</button></div>
+        <textarea id="notes" rows="10" spellcheck="false" placeholder="输入标题和要点。用两个空格缩进，表示下一层。"></textarea>
+        <div class="input-tools">
+          <label class="button secondary" for="source">从图片识别文字</label>
+          <input id="source" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" class="visually-hidden">
+          <span id="ocr-status" class="status" role="status"></span>
+        </div>
+        <div id="profile-editor"></div>
+        <div class="settings">
+          <label>排版<select id="layout"><option value="tree">横向思维导图</option><option value="lines">逐行笔记</option></select></label>
+          <label>纸张<select id="paper"><option value="ruled">浅灰横线纸</option><option value="plain">白纸</option></select></label>
+          <label>字迹变化<select id="variation"><option value="1">自然</option><option value=".35">轻微</option><option value="1.65">随手</option></select></label>
+          <label>笔尖颜色<select id="ink"><option value="black">黑色</option><option value="blue">蓝黑色</option></select></label>
+        </div>
+        <label class="mode-setting">字形来源<select id="glyph-mode"><option value="mx">MX-Font 严格仿写（默认）</option><option value="mx-compat">兼容仿写（允许替代字体）</option><option value="legacy">原样张模式</option></select></label>
+        <label id="profile-setting" class="mode-setting">笔迹档案<select id="ink-profile"><option value="default">默认笔迹</option></select></label>
+        <label id="profile-alnum-setting" for="profile-alnum-use" class="mode-setting" hidden>
+  <input id="profile-alnum-use" type="checkbox" disabled> 使用已确认的字母和数字
+</label>
+<label id="profile-alnum-infer-setting" for="profile-alnum-infer" class="mode-setting" hidden>
+  <input id="profile-alnum-infer" type="checkbox" disabled> 从汉字推断笔迹
+</label>
+<label id="fine-pen-setting" for="fine-pen-toggle" class="mode-setting" hidden>
+          <input id="fine-pen-toggle" type="checkbox" autocomplete="off" disabled> 细签字笔（照片档案）
+        </label>
+        <p id="alnum-report" class="status" role="status" hidden></p>
+<p id="profile-status" class="status" role="status"></p>
+        <p id="mx-scope" class="status">汉字用所选档案的本机模型字形。标点、空格、英文、数字和表情用普通排版。缺字时保留草稿并停用导出。</p>
+        <button id="render" class="primary">生成手写笔记</button>
+        <p id="render-status" class="status" role="status"></p>
+        <div id="mx-report" hidden>
+          <p id="mx-summary" class="status" role="status"></p>
+          <p id="mx-reference-help" class="status" hidden></p>
+          <p id="mx-fallback" class="status" role="status"></p>
+          <details><summary>查看逐字来源</summary><p id="mx-details"></p></details>
+        </div>
+        <details id="personal">
+          <summary>补充样张字迹 <span id="glyph-count"></span></summary>
+          <p>内置样张用于 MX-Font 的风格参考。补充的字形会保存在浏览器中，在原样张模式下优先使用。</p>
+          <label class="button secondary" for="reference">选择字迹样张</label>
+          <input id="reference" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" class="visually-hidden">
+          <div id="glyph-work" hidden>
+            <button id="rotate" class="quiet">旋转照片 90°</button>
+            <canvas id="reference-canvas" aria-label="拖动框选一个汉字"></canvas>
+            <div class="input-tools">
+              <input id="glyph-label" type="text" aria-label="框中的字" placeholder="输入框中的字" maxlength="1">
+              <button id="save-glyph" class="secondary">保存字形</button>
+            </div>
+          </div>
+          <p id="glyph-status" class="status" role="status"></p>
+        </details>
+      </section>
+      <section class="preview" aria-label="笔记预览">
+        <div class="preview-bar">
+          <div class="row"><h2>预览</h2><span id="page" class="page-number"></span></div>
+          <div class="input-tools"><button id="previous" class="quiet">上一页</button><button id="next" class="quiet">下一页</button><button id="download" class="secondary">下载 JPEG</button></div>
+        </div>
+        <div class="sheet"><canvas id="note-canvas" width="1672" height="941" aria-label="生成的手写笔记"></canvas></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

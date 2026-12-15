@@ -1,0 +1,65 @@
+@font-face {
+  font-family: Handnote;
+  src: url(handwriting.ttf) format("truetype");
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --ink: #202b31;
+  --muted: #52636c;
+  --paper: #fff;
+  --page: #eef1f1;
+  --line: #d4ddde;
+  --accent: #164a43;
+  font: 16px/1.55 "Microsoft YaHei UI", "PingFang SC", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); }
+.masthead { background: #123e39; color: white; }
+.masthead-inner { width: min(1320px, 92%); min-height: 62px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.masthead strong { font-size: 1.12rem; letter-spacing: .13em; }
+.masthead span { color: #daece7; font-size: .88rem; }
+main { width: min(1320px, 92%); margin: 2.2rem auto; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.85rem, 5vw, 3.1rem); letter-spacing: -.05em; line-height: 1.2; }
+.intro p { color: var(--muted); margin: .65rem 0 1.5rem; }
+.workspace { display: grid; grid-template-columns: minmax(275px, .6fr) minmax(0, 1.4fr); gap: 1rem; align-items: start; }
+.editor, .preview { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.editor { padding: 1.35rem; }
+.row, .preview-bar, .input-tools { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.editor > .row, .preview-bar { justify-content: space-between; }
+.section-title, h2 { font-size: 1.05rem; font-weight: 700; }
+textarea, select, input[type=text] { font: inherit; color: var(--ink); background: white; border: 1px solid #bac8cb; border-radius: 8px; }
+textarea { width: 100%; min-height: 12rem; padding: .8rem; resize: vertical; margin: .55rem 0; line-height: 1.6; }
+button, .button { font: inherit; font-size: .9rem; border: 1px solid transparent; border-radius: 8px; cursor: pointer; padding: .5rem .75rem; font-weight: 650; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, label:has(+input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .48; cursor: default; }
+.quiet { color: var(--accent); background: transparent; padding-inline: .35rem; }
+.quiet:not(:disabled):hover, .secondary:hover { background: #e7f0ed; }
+.secondary { background: #f4f8f6; color: var(--accent); border-color: #cadad5; }
+.primary { background: var(--accent); color: #fff; width: 100%; margin-top: 1rem; padding: .75rem; }
+.primary:hover { background: #0b3c35; }
+.settings { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; padding-top: 1rem; }
+.settings label { font-size: .9rem; color: var(--muted); }
+.mode-setting { display: block; margin-top: .7rem; color: var(--muted); font-size: .9rem; }
+#mx-scope, #mx-summary, #mx-fallback, #profile-status { margin-top: .45rem; }
+#mx-fallback, #mx-details { overflow-wrap: anywhere; }
+#mx-details { white-space: pre-line; }
+select { display: block; width: 100%; margin-top: .25rem; padding: .45rem 1.8rem .45rem .55rem; appearance: none; background: linear-gradient(45deg,transparent 50%,#52636c 50%) calc(100% - 14px) center/5px 5px no-repeat,linear-gradient(135deg,#52636c 50%,transparent 50%) calc(100% - 9px) center/5px 5px no-repeat; }
+.status, .page-number { color: var(--muted); font-size: .88rem; }
+.status:empty { display: none; }
+#render-status, #glyph-status { margin-top: .5rem; }
+.preview-bar { padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
+.sheet { padding: clamp(10px, 2vw, 23px); background: #dce5e4; }
+#note-canvas { display: block; width: 100%; height: auto; margin: auto; background: white; box-shadow: 0 3px 16px #263b4221; }
+#note-canvas.portrait { max-width: 550px; }
+details { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .85rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+details p { color: var(--muted); font-size: .9rem; margin: .45rem 0 .75rem; }
+#glyph-count { font-weight: 400; font-size: .83rem; }
+#glyph-work { margin-top: .6rem; }
+#reference-canvas { display: block; width: 100%; height: auto; background: var(--page); cursor: crosshair; touch-action: none; }
+#glyph-label { flex: 1; min-width: 8rem; padding: .45rem .6rem; margin-top: .5rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+[hidden] { display: none !important; }
+@media (max-width: 820px) { .workspace { grid-template-columns: 1fr; } main { margin-block: 1.5rem; } }

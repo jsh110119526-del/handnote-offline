@@ -1,0 +1,46 @@
+#profile-editor { margin: .8rem 0 0; }
+#photo-profile-dialog { width: min(1060px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; border: 1px solid var(--line); border-radius: 16px; padding: clamp(.9rem, 2.6vw, 1.65rem); color: var(--ink); background: var(--paper); box-shadow: 0 20px 70px #15333735; }
+#photo-profile-dialog::backdrop { background: #102d2c83; }
+.photo-profile-header, .photo-toolbar, .photo-profile-footer { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.photo-profile-header { justify-content: space-between; }
+.photo-profile-header h2 { font-size: 1.3rem; }
+.photo-profile-intro, #profile-photo-status, #profile-photo-warnings, #profile-save-status { margin: .55rem 0; }
+.photo-profile-intro { color: var(--muted); }
+#profile-photo-warnings { background: #fff5e4; color: #754719; border: 1px solid #ead2b2; padding: .55rem .65rem; border-radius: 7px; }
+.photo-review-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(285px, 1fr); gap: 1rem; align-items: start; }
+.photo-geometry-tools { margin-bottom: .45rem; }
+.photo-zoom { display: flex; align-items: center; gap: .35rem; color: var(--muted); font-size: .82rem; }
+.photo-zoom select { width: auto; margin: 0; font-size: .82rem; }
+.photo-scroller { max-height: min(51vh, 560px); overflow: auto; background: #edf1ed; border-radius: 8px; border: 1px solid var(--line); }
+#profile-photo-canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: move; }
+#profile-photo-canvas.is-drawing { cursor: crosshair; }
+#profile-add-box[aria-pressed=true] { color: white; background: var(--accent); }
+.photo-coordinates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; min-width: 0; margin: .5rem 0 0; padding: .4rem .5rem .5rem; border: 1px solid var(--line); border-radius: 8px; }
+.photo-coordinates legend, .photo-coordinates label { color: var(--muted); font-size: .8rem; }
+.photo-coordinates input { display: block; width: 100%; padding: .3rem; color: var(--ink); border: 1px solid #bac8cb; border-radius: 5px; }
+.photo-crop-preview:not([hidden]) { display: flex; align-items: center; gap: .65rem; margin-top: .45rem; }
+.photo-crop-preview canvas { flex: none; width: 64px; height: 64px; border: 1px solid var(--line); border-radius: 6px; background: white; }
+.photo-review-list > .status { margin: .4rem 0; }
+.photo-boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; max-height: min(46vh, 530px); overflow: auto; padding: .25rem; }
+.photo-box-card { display: flex; align-items: center; gap: .4rem; border: 1px solid #d4e1da; border-radius: 8px; padding: .4rem; min-width: 0; background: #f6f9f6; }
+.photo-box-card.needs-review { border-color: #e8d7bb; background: #fdf9f1; }
+.photo-box-card.is-risk { border-color: #d49c94; background: #fff3f0; }
+.photo-box-card.is-selected { outline: 2px solid #198479; outline-offset: -1px; }
+.photo-box-select { flex: none; padding: 0; line-height: 0; }
+.photo-box-select canvas { width: 42px; height: 42px; border-radius: 4px; }
+.photo-box-edit { min-width: 0; }
+.photo-box-label, .photo-box-actions { display: flex; flex-wrap: wrap; gap: .2rem .35rem; align-items: center; }
+.photo-box-label input { width: 3.4rem; padding: .12rem .25rem; text-align: center; font-size: 1rem; }
+.photo-box-status { font-size: .72rem; color: #6f501d; }
+.photo-box-card.is-risk .photo-box-status { color: #8f251c; font-weight: 650; }
+.photo-box-card:not(.needs-review) .photo-box-status { color: #2a6755; }
+.photo-box-actions { font-size: .75rem; }
+.photo-box-actions label { display: flex; align-items: center; gap: .1rem; }
+.photo-box-actions input { margin: 0; accent-color: var(--accent); }
+.photo-box-delete { padding: .15rem; font-size: .75rem; color: #934729; }
+.photo-profile-footer { margin-top: .8rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.photo-profile-footer label { color: var(--muted); font-size: .85rem; }
+.photo-profile-footer input { min-width: min(12rem, 100%); margin-inline-start: .35rem; padding: .42rem .55rem; }
+.photo-profile-footer .primary { width: auto; margin: 0; padding: .48rem .85rem; }
+@media (max-width: 685px) { .photo-review-grid { grid-template-columns: 1fr; } .photo-scroller { max-height: 40vh; } }
+@media (max-width: 405px) { .photo-boxes { grid-template-columns: 1fr; } }

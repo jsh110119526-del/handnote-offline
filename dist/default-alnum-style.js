@@ -1,0 +1,1 @@
+window.handnoteDefaultAlnumFeatures = {"profileId":"default","style":{"weight":0.72,"slant":0.0,"width":0.959,"samples":16,"strokeRatio":0.0314,"aspectRatio":0.7592,"slantSamples":10},"sourceHash":"49a29b8a37923e8de7e403b4d0e36caaeaa1d5e5fcefbb9c6efa44d6e4426df9","atlasSha256":"4e94da061d38721e37c944ee7261920f081354bcad5d3c1744098caf55db8853","source":"mx-font-default-v1"};
